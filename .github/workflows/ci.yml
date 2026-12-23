@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Install lsof (the pruner tests skip without it)
+        run: command -v lsof || (sudo apt-get update && sudo apt-get install -y lsof)
+      - name: Test
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install pytest
+          .venv/bin/python -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
+          .venv/bin/python -m pytest skills -q
