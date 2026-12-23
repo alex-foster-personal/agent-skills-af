@@ -4,6 +4,8 @@ Three skills for coding agents, as Claude Code style `SKILL.md` folders: quiet s
 
 Started Mon 28 Sep 2026 as private skills. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![A dry run lists two finished git worktrees and one in use; applying it backs up and removes the two and skips the busy one, and the unpushed commit and edited file are still there afterwards.](docs/demo.svg)
+
 | Skill | What it does |
 |:--|:--|
 | [scheduled-tasks-no-focus-steal](skills/scheduled-tasks-no-focus-steal/SKILL.md) | Schedule jobs that do not take the screen: Windows Task Scheduler, launchd, systemd |
